@@ -1,0 +1,50 @@
+{
+  "name": "deeply-concerned-launcher",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Standalone Windows Electron launcher and auto-updater for DEEPLY CONCERNED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.deeplyconcerned.launcher",
+    "productName": "DEEPLY CONCERNED Launcher",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "config.json",
+      "icon.ico",
+      "icon.png"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DEEPLY CONCERNED",
+      "artifactName": "DEEPLY_CONCERNED_Launcher_Setup.exe"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "DEEPLY CONCERNED",
+  "description": "Modern grand strategy game inspired by Hearts of Iron IV, starting with a stylized two-layer geopolitical title screen, bilingual Ukrainian/English settings, and historical archive typography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

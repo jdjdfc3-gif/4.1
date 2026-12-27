@@ -1,0 +1,9 @@
+{
+  "GITHUB_REPO": "ТВІЙ_НІК/ТВІЙ_РЕПОЗИТОРІЙ",
+  "ASSET_NAME": "game.zip",
+  "EXE_NAME": "DEEPLY CONCERNED.exe",
+  "FALLBACK_EXE_NAMES": [
+    "DEEPLY_CONCERNED_Portable.exe",
+    "Deeply Concerned.exe"
+  ]
+}

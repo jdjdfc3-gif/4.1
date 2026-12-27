@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEEPLY CONCERNED — LAUNCHER</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="launcher-shell">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="bg-vignette" aria-hidden="true"></div>
+
+      <!-- Custom Frameless Titlebar -->
+      <header class="titlebar">
+        <div class="titlebar-brand">
+          <span class="brand-diamond" aria-hidden="true"></span>
+          <span class="titlebar-text">DEEPLY CONCERNED — LAUNCHER</span>
+        </div>
+
+        <div class="window-controls">
+          <button
+            id="btn-minimize"
+            class="win-btn"
+            type="button"
+            aria-label="Згорнути"
+            title="Згорнути"
+          >
+            &#8211;
+          </button>
+          <button
+            id="btn-close"
+            class="win-btn win-btn-close"
+            type="button"
+            aria-label="Закрити"
+            title="Закрити"
+          >
+            &#10005;
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="content">
+        <!-- Left Hero & Status Column -->
+        <section class="hero-panel">
+          <div class="eyebrow">ГЛОБАЛЬНА ГЕОПОЛІТИЧНА СТРАТЕГІЯ</div>
+          <h1 class="game-title">DEEPLY<br /><span>CONCERNED</span></h1>
+          <p class="hero-subtitle">
+            Десктопний клієнт для Windows з автоматичним завантаженням і оновленням напряму з GitHub Releases.
+          </p>
+
+          <div class="version-cards">
+            <div class="ver-card">
+              <div class="ver-label">ВСТАНОВЛЕНО</div>
+              <div id="local-version" class="ver-value">Не встановлено</div>
+            </div>
+            <div class="ver-card">
+              <div class="ver-label">ОСТАННІЙ РЕЛІЗ</div>
+              <div id="remote-version" class="ver-value gold">Перевірка…</div>
+            </div>
+          </div>
+
+          <div class="utility-row">
+            <button id="btn-check" class="util-btn" type="button">Перевірити оновлення</button>
+            <button id="btn-folder" class="util-btn" type="button">Папка гри</button>
+          </div>
+
+          <div id="repo-pill" class="repo-pill">GitHub: завантаження…</div>
+        </section>
+
+        <!-- Right Patch Notes Column -->
+        <section class="news-panel">
+          <div class="news-header">
+            <span class="news-title">ОСТАННІ НОВИНИ ПАТЧУ</span>
+            <span id="release-date" class="news-date">—</span>
+          </div>
+          <div id="release-name" class="release-name">Отримання даних з GitHub…</div>
+          <div id="release-notes" class="release-notes">
+            Зачекайте, триває перевірка актуальної версії гри…
+          </div>
+          <div id="status-banner" class="status-banner hidden" role="status"></div>
+        </section>
+      </main>
+
+      <!-- Bottom Action & Progress Footer -->
+      <footer class="footer">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-label">Готово до роботи</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <button id="btn-action" class="action-btn" type="button" disabled>
+          ПЕРЕВІРКА…
+        </button>
+      </footer>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

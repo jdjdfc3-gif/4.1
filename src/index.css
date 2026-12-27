@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0b0f14;
+  --color-surface: #121820;
+  --color-surface-raised: #18202b;
+  --color-brass: #c9a15a;
+  --color-brass-bright: #e0bb76;
+  --color-parchment: #ece8df;
+  --color-slate-muted: #98a3b3;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #0b0f14;
+  font-family: var(--font-sans);
+}
+
+/* Subtle archival film grain overlay rendered via compositor-friendly SVG filter */
+.warroom-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Gentle compositor-only ambient drift for Layer 2 archival typography */
+@keyframes archiveDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes archiveDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, 6px, 0);
+  }
+}
+
+@keyframes archiveDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-6px, 7px, 0);
+  }
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drift-a {
+  animation: archiveDriftA 18s ease-in-out infinite;
+}
+
+.drift-b {
+  animation: archiveDriftB 23s ease-in-out infinite;
+}
+
+.drift-c {
+  animation: archiveDriftC 21s ease-in-out infinite;
+}
+
+.panel-enter {
+  animation: fadeInPanel 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.backdrop-enter {
+  animation: fadeInBackdrop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle horizontal radar line shimmer (compositor-only opacity/transform) */
+@keyframes subtleScan {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.25;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(0, 100vh, 0);
+    opacity: 0;
+  }
+}
+
+.scan-sweep {
+  animation: subtleScan 16s linear infinite;
+}
+
+/* Honor reduced motion preference and user motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  .drift-a,
+  .drift-b,
+  .drift-c,
+  .scan-sweep {
+    animation: none !important;
+  }
+}
+
+.motion-paused .drift-a,
+.motion-paused .drift-b,
+.motion-paused .drift-c,
+.motion-paused .scan-sweep {
+  animation: none !important;
+}
+
+.title-emboss {
+  text-shadow:
+    0 2px 24px rgba(0, 0, 0, 0.78),
+    0 1px 0 rgba(236, 232, 223, 0.14);
+}
+
+/* Daily Streak Flame evolution animations */
+@keyframes streakFlicker {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  30% {
+    transform: translate3d(-0.4px, -0.8px, 0) scale(1.03, 1.05);
+  }
+  65% {
+    transform: translate3d(0.4px, 0.3px, 0) scale(0.98, 0.96);
+  }
+}
+
+@keyframes streakPulseEpic {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) scale(1.07);
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes streakLegendaryShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    filter: hue-rotate(0deg) brightness(1.05);
+  }
+  33% {
+    transform: translate3d(0, -1.2px, 0) scale(1.08);
+    filter: hue-rotate(18deg) brightness(1.18);
+  }
+  66% {
+    transform: translate3d(0, -0.5px, 0) scale(1.05);
+    filter: hue-rotate(-14deg) brightness(1.15);
+  }
+}
+
+@keyframes streakAuraSpin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes streakAuraPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.95;
+  }
+}
+
+@keyframes streakEmberRise {
+  0% {
+    transform: translate3d(0, 3px, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, -7px, 0);
+    opacity: 0;
+  }
+}
+
+.streak-flame-flicker {
+  transform-origin: 50% 82%;
+  animation: streakFlicker 1.9s ease-in-out infinite;
+}
+
+.streak-flame-epic {
+  transform-origin: 50% 82%;
+  animation: streakPulseEpic 2.1s ease-in-out infinite;
+}
+
+.streak-flame-legendary {
+  transform-origin: 50% 82%;
+  animation: streakLegendaryShift 2.8s ease-in-out infinite;
+}
+
+.streak-aura-plasma {
+  animation: streakAuraPulse 2.4s ease-in-out infinite;
+}
+
+.streak-aura-epic {
+  animation: streakAuraPulse 1.85s ease-in-out infinite;
+}
+
+.streak-aura-legendary {
+  animation: streakAuraSpin 7s linear infinite;
+}
+
+.streak-ember-a {
+  animation: streakEmberRise 1.7s ease-out infinite;
+}
+
+.streak-ember-b {
+  animation: streakEmberRise 2.1s ease-out 0.65s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-flame-flicker,
+  .streak-flame-epic,
+  .streak-flame-legendary,
+  .streak-aura-plasma,
+  .streak-aura-epic,
+  .streak-aura-legendary,
+  .streak-ember-a,
+  .streak-ember-b {
+    animation: none !important;
+  }
+}
+
+.motion-paused .streak-flame-flicker,
+.motion-paused .streak-flame-epic,
+.motion-paused .streak-flame-legendary,
+.motion-paused .streak-aura-plasma,
+.motion-paused .streak-aura-epic,
+.motion-paused .streak-aura-legendary,
+.motion-paused .streak-ember-a,
+.motion-paused .streak-ember-b {
+  animation: none !important;
+}
+
